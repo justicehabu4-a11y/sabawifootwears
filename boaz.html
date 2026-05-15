@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dee Shoes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #facc15;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #facc15;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      align-items: center;
+      gap: 50px;
+      padding: 80px 8%;
+    }
+
+    .hero-text h3 {
+      color: #facc15;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 {
+      font-size: 70px;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero-text h1 span {
+      color: #facc15;
+    }
+
+    .hero-text p {
+      color: #aaa;
+      line-height: 1.8;
+      margin-bottom: 35px;
+      max-width: 500px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .primary-btn {
+      background: #facc15;
+      color: black;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-5px);
+    }
+
+    .secondary-btn {
+      border: 1px solid #333;
+      color: white;
+    }
+
+    .secondary-btn:hover {
+      border-color: #facc15;
+      color: #facc15;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 30px;
+      height: 600px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.03);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 50px;
+      margin-top: 10px;
+    }
+
+    .section-title p {
+      color: #facc15;
+      letter-spacing: 4px;
+    }
+
+    .products {
+      padding: 100px 8%;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #111;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid #222;
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #facc15;
+      font-size: 24px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .about {
+      padding: 100px 8%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      align-items: center;
+      gap: 50px;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 30px;
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .about-text h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: #aaa;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .reviews {
+      padding: 100px 8%;
+      background: #0d0d0d;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .review-card {
+      background: black;
+      padding: 35px;
+      border-radius: 30px;
+      border: 1px solid #222;
+    }
+
+    .review-card p {
+      color: #ccc;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .review-card h4 {
+      color: #facc15;
+    }
+
+    .contact {
+      padding: 100px 8%;
+    }
+
+    .contact-box {
+      background: #111;
+      border-radius: 40px;
+      padding: 70px;
+      text-align: center;
+      border: 1px solid #222;
+    }
+
+    .contact-box h2 {
+      font-size: 55px;
+      margin-bottom: 20px;
+    }
+
+    .contact-box p {
+      color: #aaa;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    footer {
+      border-top: 1px solid #222;
+      padding: 30px 8%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: #777;
+    }
+
+    @media(max-width: 768px) {
+      .hero-text h1,
+      .about-text h2,
+      .section-title h2,
+      .contact-box h2 {
+        font-size: 42px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .contact-box {
+        padding: 40px 25px;
+      }
+    }
+  </style></head>
+<body>  <nav>
+    <div class="logo">SOBAWI FOOTWEAR</div><ul>
+  <li><a href="#home">Home</a></li>
+  <li><a href="#products">Products</a></li>
+  <li><a href="#about">About</a></li>
+  <li><a href="#contact">Contact</a></li>
+</ul>
+
+  </nav>  <section class="hero" id="home">
+    <div class="hero-text">
+      <h3>PREMIUM HANDMADE SHOES</h3><h1>Walk With <span>Confidence</span></h1>
+
+  <p>
+    Luxury handcrafted footwear designed for style, comfort, and confidence.
+    Elevate your fashion with premium quality shoes.
+  </p>
+
+  <div class="btns">
+    <a href="#products" class="btn primary-btn">Shop Now</a>
+
+    <a href="https://wa.me/2348108226831" class="btn secondary-btn">
+      WhatsApp Order
+    </a>
+  </div>
+</div>
+
+<div class="hero-image">
+  <img src="pcg.jpg" alt="shoe">
+</div>
+
+  </section>  <section class="products" id="products">
+    <div class="section-title">
+      <p>FEATURED COLLECTION</p>
+      <h2>Trending Shoes</h2>
+    </div><div class="product-grid">
+
+  <div class="card">
+    <img src="del.jpeg">
+
+    <div class="card-content">
+      <h3>Urban Classic</h3>
+      <div class="price">₦8,500</div>
+
+      <a href="https://wa.me/2348108226831" class="btn primary-btn">
+        Order Now
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="loo.jpg">
+
+    <div class="card-content">
+      <h3>Basic perms</h3>
+      <div class="price">₦12,000</div>
+
+      <a href="https://wa.me/2348108226831" class="btn primary-btn">
+        Order Now
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="goo.jpg">
+
+    <div class="card-content">
+      <h3>Luxury Step</h3>
+      <div class="price">₦15,000</div>
+
+      <a href="https://wa.me/2348108226831" class="btn primary-btn">
+        Order Now
+      </a>
+    </div>
+  </div>
+
+</div>
+
+  </section>  <section class="about" id="about">
+    <img src="hoo.jpg"><div class="about-text">
+  <div class="section-title" style="text-align:left; margin-bottom:20px;">
+    <p>ABOUT US</p>
+  </div>
+
+  <h2>Crafted With Passion</h2>
+
+  <p>
+    We create stylish and durable shoes designed to make every step feel premium.
+    Our mission is to combine comfort, luxury, and modern fashion into every pair.
+  </p>
+
+  <p>
+    Every shoe is handcrafted with attention to detail, ensuring our customers
+    receive top-quality footwear they can trust.
+  </p>
+</div>
+
+  </section>  <section class="reviews">
+    <div class="section-title">
+      <p>CUSTOMER REVIEWS</p>
+      <h2>What Customers Say</h2>
+    </div><div class="review-grid">
+  <div class="review-card">
+    <p>
+      Amazing quality and very comfortable shoes. Highly recommend.
+    </p>
+
+    <h4>— Daniel</h4>
+  </div>
+
+  <div class="review-card">
+    <p>
+      The finishing is premium. I got compliments everywhere.
+    </p>
+
+    <h4>— Samuel</h4>
+  </div>
+
+  <div class="review-card">
+    <p>
+      Fast delivery and beautiful design. Worth every naira.
+    </p>
+
+    <h4>— Emmanuel</h4>
+  </div>
+</div>
+
+  </section>  <section class="contact" id="contact">
+    <div class="contact-box">
+      <div class="section-title">
+        <p>CONTACT US</p>
+      </div><h2>Ready To Order?</h2>
+
+  <p>
+    Reach out to us on WhatsApp or follow our social media pages to
+    place your orders and stay updated.
+  </p>
+
+  <div class="btns" style="justify-content:center;">
+    <a href="https://wa.me/2348108226831" class="btn primary-btn">
+      Chat on WhatsApp
+    </a>
+
+    <a href="https://instagram.com" class="btn secondary-btn">
+      Instagram
+    </a>
+  </div>
+</div>
+
+  </section>  <footer>
+    <p>© 2026 Sobawi footwears. All rights reserved.</p>
+    <p>Designed by Justice</p>
+  </footer></body>
+</html>
